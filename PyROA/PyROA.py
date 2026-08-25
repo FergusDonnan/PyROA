@@ -1022,7 +1022,7 @@ def log_prior(params, priors, add_var, data, delay_dist, AccDisc, wavelengths, i
             V =  params_chunks[i][-1]/(init_params_chunks[i][-1]*5)
             
 
-        if (delay_dist == True and i>0):           #########ADDED BY ZS - STOPS DELTA_i FROM BLOWING UP (08/19/2026)########
+        if (delay_dist == True and i>0):           #Upper limit on delta_i stops it from blowing up in MCMC
             baseline_0 = np.nanmax(data[0][:,0]) - np.nanmin(data[0][:,0])
             baseline_i = np.nanmax(data[i][:,0]) - np.nanmin(data[i][:,0])
             maxval = max(baseline_0, baseline_i)*5
@@ -1387,8 +1387,7 @@ def FullFit(data, priors, init_tau, init_delta, add_var, sig_level, Nsamples,
     #print('int(Npar - param_delete)', int(Npar - param_delete))
     
 
-    # pos = [pos_min + psize*np.random.rand(int(Npar - param_delete)) for i in range(2*((Npar-param_delete)))]
-    pos = 0.2*np.array(pos)* np.random.randn(int(2.0*Npar), int(Npar - param_delete)) + np.array(pos) + 1e-4* np.random.randn(int(2.0*Npar), int(Npar - param_delete)) 
+    pos = [pos_min + psize*np.random.rand(int(Npar - param_delete)) for i in range(2*((Npar-param_delete)))]
     pos = np.array(pos)
 
     #print(np.array(pos))
