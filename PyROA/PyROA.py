@@ -1403,7 +1403,7 @@ def FullFit(data, priors, init_tau, init_delta, add_var, sig_level, Nsamples,
     else:
         backend = None
     
-    ########ADDED BY ZS - ALLOWS THE USER TO CHOOSE THE NUMBER OF THREADS USED########
+    
     with Pool(nthread) as pool:
 
         sampler = emcee.EnsembleSampler(nwalkers, ndim, log_probability, args=[data, priors, add_var, size,sig_level, include_slow_comp, 
